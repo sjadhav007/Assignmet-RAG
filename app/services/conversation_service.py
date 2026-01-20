@@ -75,6 +75,7 @@ def summarize_with_citations(chunks) -> tuple[str, list[Citation]]:
             Citation(
                 page_number=c.page_number,
                 text=sentence,
+                score=c.score,
             )
         )
 
