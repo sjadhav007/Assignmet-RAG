@@ -17,6 +17,7 @@ class ConversationRequest(BaseModel):
 class Citation(BaseModel):
     page_number: int
     text: str
+    score: float | None = None
 
 
 class AssistantResponse(BaseModel):
