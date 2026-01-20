@@ -8,5 +8,6 @@ dependencies = [
     "fastapi>=0.128.0",
     "pdfplumber>=0.11.9",
     "pydantic-settings>=2.12.0",
+    "sentence-transformers>=5.2.0",
     "uvicorn>=0.40.0",
 ]
