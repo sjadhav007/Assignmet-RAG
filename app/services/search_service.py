@@ -5,6 +5,10 @@ from qdrant_client.models import Filter, FieldCondition, MatchValue
 from app.core.embeddings import embed_texts
 from app.core.qdrant import get_client, COLLECTION_NAME
 from app.models.chunk import StoredChunk
+import re
+from datetime import datetime
+
+
 
 
 def semantic_search(
@@ -62,3 +66,31 @@ def semantic_search(
     return chunks
 
 
+DATE_PATTERNS = [
+    r"\b\d{4}-\d{2}-\d{2}\b",
+    r"\b\d{1,2}\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b",
+    r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b",
+]
+
+
+def extract_dates(text: str) -> list[datetime]:
+    dates = []
+
+    for pattern in DATE_PATTERNS:
+        for match in re.findall(pattern, text):
+            try:
+                date_str = match if isinstance(match, str) else " ".join(match)
+                parsed = datetime.strptime(date_str, "%Y-%m-%d")
+                dates.append(parsed)
+            except Exception:
+                try:
+                    parsed = datetime.strptime(date_str, "%d %B %Y")
+                    dates.append(parsed)
+                except Exception:
+                    try:
+                        parsed = datetime.strptime(date_str, "%B %d, %Y")
+                        dates.append(parsed)
+                    except Exception:
+                        continue
+
+    return dates
