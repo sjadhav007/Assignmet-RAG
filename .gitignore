@@ -1,9 +1,9 @@
-# Python
+# Python bytecode
 __pycache__/
 *.py[cod]
 
 # Virtual environments
 .venv/
 
-# Environment files
+# Environment variables
 .env
