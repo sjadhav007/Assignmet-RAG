@@ -5,6 +5,7 @@ from app.models.conversation import ConversationRequest, AssistantResponse
 from app.services.conversation_service import converse
 from app.services.ingest_service import ingest_document
 from app.services.search_service import semantic_search
+from app.services.document_service import list_documents, document_stats
 from datetime import datetime
 
 
@@ -66,4 +67,14 @@ def search(
 #         if payload.filters and payload.filters.page_range
 #         else None,
 #     )
+
+@router.get("/documents")
+def get_documents():
+    return {"documents": list_documents()}
+
+
+@router.get("/documents/{doc_id}/stats")
+def get_document_stats(doc_id: str):
+    return document_stats(doc_id)
+
 
