@@ -11,8 +11,10 @@ def semantic_search(
     query: str,
     *,
     document_id: Optional[str] = None,
+    page_range: tuple[int, int] | None = None,
     limit: int = 5,
 ) -> List[StoredChunk]:
+
     if not query:
         return []
 
@@ -50,5 +52,13 @@ def semantic_search(
             )
         )
 
+    if page_range:
+        start, end = page_range
+        chunks = [
+            c for c in chunks
+            if start <= c.page_number <= end
+        ]
+
     return chunks
+
 
