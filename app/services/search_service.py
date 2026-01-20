@@ -16,8 +16,11 @@ def semantic_search(
     *,
     document_id: Optional[str] = None,
     page_range: tuple[int, int] | None = None,
+    date_before: datetime | None = None,
+    date_after: datetime | None = None,
     limit: int = 5,
 ) -> List[StoredChunk]:
+
 
     if not query:
         return []
@@ -62,6 +65,24 @@ def semantic_search(
             c for c in chunks
             if start <= c.page_number <= end
         ]
+
+    if date_before or date_after:
+        filtered = []
+
+        for c in chunks:
+            dates = extract_dates(c.text)
+
+            for d in dates:
+                if date_before and d >= date_before:
+                    continue
+                if date_after and d <= date_after:
+                    continue
+
+                filtered.append(c)
+                break
+
+        chunks = filtered
+
 
     return chunks
 
