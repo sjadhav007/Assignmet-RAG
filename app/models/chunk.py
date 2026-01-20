@@ -16,3 +16,4 @@ class RawChunk(BaseModel):
 
 class StoredChunk(RawChunk):
     document_id: str
+    score: float | None = None

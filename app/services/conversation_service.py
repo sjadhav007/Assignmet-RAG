@@ -41,10 +41,22 @@ def converse(messages: List[Message]) -> AssistantResponse:
         pages,
     )
 
+    total_instances = len(chunks)
+    pages_referenced = sorted({c.page_number for c in selected})
+
+    logger.info(
+        "Total instances: %d, Pages referenced: %s",
+        total_instances,
+        pages_referenced,
+    )
+
     return AssistantResponse(
         answer=answer,
         citations=citations,
+        total_instances=total_instances,
+        pages_referenced=pages_referenced,
     )
+
 
 
 def summarize_with_citations(chunks) -> tuple[str, list[Citation]]:

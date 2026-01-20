@@ -39,4 +39,16 @@ def semantic_search(
         limit=limit,
     )
 
-    return [StoredChunk(**point.payload) for point in results.points]
+    chunks = []
+
+    for point in results.points:
+        payload = point.payload or {}
+        chunks.append(
+            StoredChunk(
+                **payload,
+                score=point.score,
+            )
+        )
+
+    return chunks
+
