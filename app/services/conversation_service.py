@@ -6,7 +6,9 @@ from app.models.conversation import (
     Citation,
 )
 from app.services.search_service import semantic_search
+import logging
 
+logger = logging.getLogger(__name__)
 
 MAX_CHUNKS_FOR_ANSWER = 2
 MAX_CHARS_PER_CHUNK = 300
